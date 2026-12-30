@@ -1,97 +1,112 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-    <title>Arian Gagica's Website</title>
-    <meta name="viewport" content="width=100%">
-    <link rel="stylesheet" href="stylesheet.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
-    <link rel=" icon" href="/favicon.ico?v=2" type="image/x-icon" />
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Arian Gagica</title>
+    <meta name="description" content="Arian Gagica is a data analyst at Digitec Galaxus in Zürich and owns and develops bug-busters.ch.">
+    <meta name="theme-color" content="#ffcc00">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="alternate icon" href="favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 
 <body>
+    <header class="hero">
+        <div class="hero__intro">
+            <img class="hero__photo" src="assets/img/profile.jpg" alt="Portrait of Arian Gagica" width="640" height="651">
+            <h1>Arian<br>Gagica</h1>
+            <p class="hero__lede">Data analyst at Digitec Galaxus. Websites on the side. Grew up in Glarus, now based around Zürich.</p>
+        </div>
 
-    <div class="main">
-        <!--https://www.gl.ch/public-newsroom/details.html/31/news/9854
-         <h4 class="header show-on-scroll" style="text-align: center">Willkommen auf meiner Website!</h4> -->
-        <img id="pb" src="Profilbild.jpg" class=" animate__animated animate__fadeInDown animate__delay">
-
-
-        <p class="animate__animated animate__jackInTheBox animate__delay-1s">Hi there! 👋</p>
-        <p class="animate__animated animate__jackInTheBox animate__delay-3s">My name's Arian, I'm a young and
-            enthusiastic
-            guy. 🎈</p>
-        <p class="animate__animated animate__jackInTheBox animate__delay">Let me tell you something about me. 😀</p>
-        <p class="animate__animated animate__jackInTheBox animate__delay">Currently I'm based in Glarus, Switzerland. 🚩
-        </p>
-        <p class="animate__animated animate__jackInTheBox animate__delay">On my free time I like to travel 🧳, play some
-            games 🎮 or work out 🏀 </p>
-        <p class="animate__animated animate__jackInTheBox animate__delay">In 2020 I successfully finished my Bachelor in
-            Business Informatics. 🎓</p>
-        <p class="animate__animated animate__jackInTheBox animate__delay">Then I started a Job as a Data &
-            Analytics
-            Consultant at Swisscom. 👩‍💻</p>
-        <p class="animate__animated animate__jackInTheBox animate__delay">Feel free to connect with me on <a
-                href="https://www.linkedin.com/in/arian-gagica-154075194/"><img src="Linkedin.png" width=""
-                    height="20"></a></p>
-
-        <!-- 
-        <p>Mein Name ist Arian Gagica und ich komme aus Netstal. Ich habe im September 2020 meinen Bachelor in
-            Wirtschaftsinformatik mit Vertiefung Business Software Development erfolgreich abgeschlossen.</br>
-        <p> Meine Freizeit verbringe ich am PC, zudem versuche ich mich fit zu halten mit Fitness, auf dem Bike oder
-            Joggen.
-        </p>
-        
-        <h4 id="projects" class="header show-on-scroll">Meine Projekte</h4>
-        <div class="container">
-            <div class="row">
-                <div class="card inline-photo show-on-scroll" style="width: 20rem;">
-                    <div class="card-body d-flex flex-column">
-
-                        <a href="Youtool/youtool.html" style="text-decoration: none; color:black;">
-                            <img src="tools.png" style="height:6rem;" class="pb-1">
-                            <h5 class="card-title">Werkzeugreservation</h5>
-                            <p class="card-text">Ein Schulprojekt in der FHS St.Gallen mit dem man eine
-                                Werkzeugreservation
-                                simuliert.</p>
-                        </a>
-                    </div>
-                </div>
-                <div class="card inline-photo show-on-scroll" style="width: 20rem;">
-                    <div class="card-body d-flex flex-column">
-                        <a href="https://bluechat.herokuapp.com" style="text-decoration: none; color:black;">
-                            <img src="chat.jpg" style="height:6rem;" class="pb-1">
-                            <h5 class="card-title">Bluechat</h5>
-                            <p class="card-text">Ein Schulprojekt in der FHS St.Gallen bei dem ich eine Chatseite
-                                mit
-                                Angular und ExpressJS errichtet habe</p>
-                        </a>
-                    </div>
-                </div>
-                <div class="card inline-photo show-on-scroll" style="width: 20rem; display:none">
-                    <div class="card-body d-flex flex-column">
-                        <a href="AnimeJs/anime.html" style="text-decoration: none; color:black;">
-                            <h5 class="card-title">AnimeJS</h5>
-                            <p class="card-text">Testing einer Animations Library</p>
-                        </a>
-                    </div>
-                </div>
+        <nav class="signpost" aria-label="Sections">
+            <div class="signpost__sign">
+            <span class="signpost__pole" aria-hidden="true"></span>
+            <p class="signpost__plate">Zürich <span>408 m</span></p>
+            <ul class="signpost__arms">
+                <li><a class="arm" href="#data"><span class="arm__to">Data &amp; analytics</span><span class="arm__info">Digitec Galaxus</span></a></li>
+                <li><a class="arm" href="#web"><span class="arm__to">Websites</span><span class="arm__info">bug-busters.ch</span></a></li>
+                <li><a class="arm" href="#certs"><span class="arm__to">Certifications</span><span class="arm__info">8 earned</span></a></li>
+                <li><a class="arm" href="#contact"><span class="arm__to">Get in touch</span><span class="arm__info">LinkedIn</span></a></li>
+            </ul>
             </div>
-        </div>
-        
+        </nav>
+    </header>
 
-    </div>
-    <div class="footer" id="contact">
-        <p> Telefon: 076 399 74 43, Mail: gagicaarian@gmail.com
-        </p>
-        <div>
-            <a href="https://www.linkedin.com/in/arian-gagica-154075194/"><img src="Linkedin.png" width=""
-                    height="30"></a>
-        </div>
-    </div>-->
-        <button onclick="topFunction()" id="myBtn" title="Go to top">Go to the Top! ↑</button>
+    <main>
+        <section class="block" id="data" aria-labelledby="data-title">
+            <h2 id="data-title">Data &amp; analytics</h2>
+            <div class="block__body">
+                <p class="block__lead">I’m a data analyst at Digitec Galaxus, Switzerland’s largest online shop. Before that I spent my first years after university as a data &amp; analytics consultant at Swisscom.</p>
+                <ol class="route">
+                    <li><span class="route__when">2017</span><span>Started a bachelor’s in business informatics at FHS St.&nbsp;Gallen, specialising in business software development.</span></li>
+                    <li><span class="route__when">2019</span><span>Won third place at the WTT Young Leader Award for a market research project with around 1,100 respondents.</span></li>
+                    <li><span class="route__when">2020</span><span>Graduated and joined Swisscom as a data &amp; analytics consultant.</span></li>
+                    <li><span class="route__when">2022</span><span>Started a master’s in business informatics (Wirtschaftsinformatik) at the ZHAW School of Management and Law, finished in 2024.</span></li>
+                    <li><span class="route__when">Now</span><span>Data analyst at Digitec Galaxus in Zürich.</span></li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="block" id="web" aria-labelledby="web-title">
+            <h2 id="web-title">Websites</h2>
+            <div class="block__body">
+                <a class="feature" href="https://bug-busters.ch">
+                    <span class="feature__name">bug-busters.ch</span>
+                    <span class="feature__desc">I own and develop bug-busters.ch, the website of a certified pest control service. Design, build and hosting are all mine.</span>
+                    <span class="feature__cta">Visit bug-busters.ch</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="block" id="certs" aria-labelledby="certs-title">
+            <h2 id="certs-title">Certifications</h2>
+            <div class="block__body">
+                <dl class="certs">
+                    <div class="certs__group">
+                        <dt>Microsoft</dt>
+                        <dd>Fabric Analytics Engineer Associate <span>2024</span></dd>
+                        <dd>Power BI Data Analyst Associate <span>2024</span></dd>
+                        <dd>Azure AI Fundamentals <span>2021</span></dd>
+                        <dd>Azure Data Fundamentals <span>2021</span></dd>
+                    </div>
+                    <div class="certs__group">
+                        <dt>Amazon Web Services</dt>
+                        <dd>Certified Cloud Practitioner <span>2023</span></dd>
+                    </div>
+                    <div class="certs__group">
+                        <dt>Snowflake</dt>
+                        <dd>Hands On Essentials: Data Warehouse <span>2023</span></dd>
+                    </div>
+                    <div class="certs__group">
+                        <dt>TÜV SÜD</dt>
+                        <dd>HERMES 2022 Foundation <span>2024</span></dd>
+                    </div>
+                    <div class="certs__group">
+                        <dt>MicroStrategy</dt>
+                        <dd>Certified Analyst <span>2021</span></dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <section class="block" id="me" aria-labelledby="me-title">
+            <h2 id="me-title">Off the clock</h2>
+            <div class="block__body">
+                <p>I speak Swiss German, German and Albanian natively, work fluently in English, and get by well in French. When I’m not at a screen I’m travelling, gaming, or on the basketball court and in the gym.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" id="contact">
+        <p class="footer__line">Want to talk data, or need a website?</p>
+        <a class="footer__link" href="https://www.linkedin.com/in/agagica/">Message me on LinkedIn</a>
+        <p class="footer__small">© 2026 Arian Gagica</p>
+    </footer>
 </body>
-<script src="show-on-scroll.js"></script>
 
 </html>

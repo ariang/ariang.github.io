@@ -1,0 +1,431 @@
+/* Palette: Swiss hiking signage on map paper */
+:root {
+	--paper: #eef0e9;
+	--ink: #000;
+	--sign: #ffcc00;
+	--plate: #fff;
+	--red: #d52b1e;
+	--grey: #57605a;
+	--rule: #cfd4cb;
+
+	--gutter: clamp(1.25rem, 5vw, 4.5rem);
+	--measure: 38rem;
+
+	--display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+	--text: 'Barlow', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	background: var(--paper);
+	color: var(--ink);
+	font-family: var(--text);
+	font-size: 1.125rem;
+	line-height: 1.55;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+}
+
+a {
+	color: inherit;
+	text-decoration-color: var(--red);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.2em;
+}
+
+a:focus-visible {
+	outline: 3px solid var(--ink);
+	outline-offset: 4px;
+}
+
+/* Hero */
+
+.hero {
+	display: grid;
+	grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+	gap: var(--gutter);
+	align-items: end;
+	padding: clamp(2.5rem, 7vw, 5rem) var(--gutter) 0;
+	min-height: min(100svh, 48rem);
+}
+
+.hero__intro {
+	padding-bottom: clamp(2.5rem, 7vw, 5rem);
+}
+
+.hero__photo {
+	width: 5.5rem;
+	height: 5.5rem;
+	object-fit: cover;
+	border-radius: 50%;
+	margin-bottom: 1.5rem;
+}
+
+h1 {
+	margin: 0;
+	font-family: var(--display);
+	font-weight: 800;
+	font-size: clamp(4.5rem, 14vw, 12rem);
+	line-height: 0.84;
+	letter-spacing: -0.01em;
+	text-transform: none;
+}
+
+.hero__lede {
+	max-width: 28ch;
+	margin: clamp(2rem, 4vw, 3.25rem) 0 0;
+	font-size: clamp(1.2rem, 2vw, 1.45rem);
+	line-height: 1.4;
+	font-weight: 500;
+}
+
+/* Signpost */
+
+.signpost {
+	align-self: stretch;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+}
+
+.signpost__sign {
+	--pole: 1.4rem;
+	--pole-x: 5rem;
+	position: relative;
+	padding-bottom: clamp(6rem, 18vh, 12rem);
+}
+
+.signpost__pole {
+	position: absolute;
+	left: var(--pole-x);
+	top: 1rem;
+	bottom: 0;
+	width: var(--pole);
+	background: linear-gradient(90deg, #858c87, #c9cec9 45%, #737a75);
+}
+
+.signpost__plate {
+	position: relative;
+	display: inline-block;
+	margin: 0 0 0.6rem calc(var(--pole-x) + var(--pole) / 2);
+	transform: translateX(-50%);
+	padding: 0.3rem 0.9rem 0.35rem;
+	background: var(--plate);
+	border: 2px solid var(--ink);
+	font-family: var(--display);
+	font-weight: 600;
+	font-size: 1.5rem;
+	line-height: 1.1;
+	white-space: nowrap;
+}
+
+.signpost__plate span {
+	font-size: 1.1rem;
+	margin-left: 0.4rem;
+}
+
+.signpost__arms {
+	position: relative;
+	list-style: none;
+	margin: 0 0 0 var(--pole-x);
+	padding: 0;
+	display: grid;
+	gap: 0.6rem;
+}
+
+.arm {
+	--tip: 2.1rem;
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+	width: 100%;
+	max-width: 32rem;
+	padding: 0.7rem calc(var(--tip) + 0.75rem) 0.7rem 1.1rem;
+	background: var(--sign);
+	color: var(--ink);
+	text-decoration: none;
+	clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%);
+	transition: transform 0.25s cubic-bezier(0.3, 0.7, 0.3, 1);
+	animation: swing 0.55s cubic-bezier(0.2, 0.8, 0.3, 1.15) both;
+	transform-origin: left center;
+}
+
+.signpost__arms li:nth-child(2) .arm { animation-delay: 0.08s; }
+.signpost__arms li:nth-child(3) .arm { animation-delay: 0.16s; }
+.signpost__arms li:nth-child(4) .arm { animation-delay: 0.24s; }
+
+.arm:hover {
+	transform: translateX(0.6rem);
+}
+
+.arm:focus-visible {
+	outline: none;
+	background: var(--ink);
+	color: var(--sign);
+}
+
+.arm__to {
+	font-family: var(--display);
+	font-weight: 800;
+	font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+	line-height: 1.1;
+	white-space: nowrap;
+}
+
+.arm__info {
+	font-family: var(--display);
+	font-weight: 600;
+	font-size: 1.15rem;
+	white-space: nowrap;
+}
+
+@keyframes swing {
+	from {
+		transform: scaleX(0.05);
+		opacity: 0;
+	}
+}
+
+/* Content blocks */
+
+main {
+	border-top: 2px solid var(--ink);
+}
+
+.block {
+	display: grid;
+	grid-template-columns: minmax(12rem, 1fr) 2.4fr;
+	gap: 1.25rem var(--gutter);
+	padding: clamp(3rem, 7vw, 5.5rem) var(--gutter);
+	scroll-margin-top: 1rem;
+}
+
+.block + .block {
+	border-top: 1px solid var(--rule);
+}
+
+.block h2 {
+	margin: 0;
+	font-family: var(--display);
+	font-weight: 800;
+	font-size: clamp(2rem, 3.6vw, 2.75rem);
+	line-height: 1;
+}
+
+.block__body {
+	max-width: var(--measure);
+}
+
+.block__body p {
+	margin: 0;
+}
+
+.block__lead {
+	font-size: 1.3rem;
+	line-height: 1.45;
+}
+
+/* Career route: a real sequence, so it is an ordered list */
+
+.route {
+	list-style: none;
+	margin: 2.25rem 0 0;
+	padding: 0;
+	border-left: 3px solid var(--ink);
+}
+
+.route li {
+	position: relative;
+	display: grid;
+	grid-template-columns: 4rem 1fr;
+	gap: 1rem;
+	padding: 0 0 1.4rem 1.5rem;
+	color: var(--grey);
+}
+
+.route li:last-child {
+	padding-bottom: 0;
+	color: var(--ink);
+	font-weight: 500;
+}
+
+.route li::before {
+	content: '';
+	position: absolute;
+	left: -0.6rem;
+	top: 0.45em;
+	width: 0.95rem;
+	height: 0.95rem;
+	border-radius: 50%;
+	background: var(--paper);
+	border: 3px solid var(--ink);
+}
+
+.route li:last-child::before {
+	background: var(--sign);
+}
+
+.route__when {
+	font-family: var(--display);
+	font-weight: 800;
+	font-size: 1.3rem;
+	line-height: 1.3;
+	color: var(--ink);
+}
+
+/* Feature: bug-busters.ch */
+
+.feature {
+	display: grid;
+	gap: 1rem;
+	text-decoration: none;
+}
+
+.feature__name {
+	font-family: var(--display);
+	font-weight: 800;
+	font-size: clamp(3rem, 8vw, 5.5rem);
+	line-height: 0.95;
+	overflow-wrap: anywhere;
+}
+
+.feature__desc {
+	font-size: 1.2rem;
+	line-height: 1.5;
+}
+
+.feature__cta {
+	justify-self: start;
+	font-weight: 600;
+	text-decoration: underline;
+	text-decoration-color: var(--red);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.2em;
+}
+
+.feature:hover .feature__name {
+	color: var(--red);
+}
+
+/* Certifications */
+
+.certs {
+	margin: 0;
+	display: grid;
+	gap: 1.75rem;
+}
+
+.certs dt {
+	font-weight: 600;
+	margin-bottom: 0.35rem;
+}
+
+.certs dd {
+	margin: 0;
+	display: flex;
+	justify-content: space-between;
+	gap: 1.5rem;
+	padding: 0.4rem 0;
+	border-bottom: 1px solid var(--rule);
+	color: var(--grey);
+}
+
+.certs dd span {
+	font-variant-numeric: tabular-nums;
+	color: var(--ink);
+}
+
+/* Footer */
+
+.footer {
+	padding: clamp(3.5rem, 9vw, 7rem) var(--gutter) 2rem;
+	background: var(--sign);
+}
+
+.footer__line {
+	margin: 0 0 0.5rem;
+	font-size: clamp(1.2rem, 2vw, 1.5rem);
+	font-weight: 500;
+}
+
+.footer__link {
+	font-family: var(--display);
+	font-weight: 800;
+	font-size: clamp(2.5rem, 7vw, 5rem);
+	line-height: 1;
+	text-decoration-color: var(--ink);
+	text-decoration-thickness: 4px;
+	text-underline-offset: 0.12em;
+}
+
+.footer__link:hover {
+	text-decoration-thickness: 7px;
+}
+
+.footer__small {
+	margin: clamp(3rem, 8vw, 5rem) 0 0;
+	font-size: 0.9rem;
+}
+
+/* Small screens */
+
+@media (max-width: 800px) {
+	.hero {
+		grid-template-columns: 1fr;
+		min-height: 0;
+		gap: 0;
+	}
+
+	.hero__intro {
+		padding-bottom: 2.5rem;
+	}
+
+	.signpost__sign {
+		--pole-x: 3.6rem;
+		padding-bottom: 3rem;
+	}
+
+	.arm {
+		--tip: 1.6rem;
+		gap: 0.6rem;
+		padding-left: 0.9rem;
+	}
+
+	.arm__to {
+		font-size: 1.25rem;
+	}
+
+	.arm__info {
+		font-size: 1rem;
+	}
+
+	.block {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	.arm {
+		animation: none;
+		transition: none;
+	}
+}
