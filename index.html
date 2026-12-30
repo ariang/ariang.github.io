@@ -6,38 +6,59 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Arian Gagica</title>
     <meta name="description" content="Arian Gagica is a data analyst at Digitec Galaxus in Zürich and owns and develops bug-busters.ch.">
-    <meta name="theme-color" content="#ffcc00">
+    <meta name="theme-color" content="#bfdce5">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="alternate icon" href="favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Silkscreen&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 
 <body>
     <header class="hero">
-        <div class="hero__intro">
+        <div class="hero__top">
             <img class="hero__photo" src="assets/img/profile.jpg" alt="Portrait of Arian Gagica" width="640" height="651">
-            <h1>Arian<br>Gagica</h1>
             <p class="hero__lede">Data analyst at Digitec Galaxus. Websites on the side. Grew up in Glarus, now based around Zürich.</p>
         </div>
 
+        <div class="scene" aria-hidden="true">
+            <img class="sun" src="assets/img/sun.svg" alt="">
+            <img class="layer layer--far" src="assets/img/peaks-far.svg" alt="">
+            <img class="layer layer--mid" src="assets/img/peaks-mid.svg" alt="">
+            <img class="layer layer--near" src="assets/img/peaks-near.svg" alt="">
+        </div>
+
+        <h1>Arian <span>Gagica</span></h1>
+
+        <a class="hiker" href="#play" aria-label="Play the trail game">
+            <canvas class="hiker__sprite" width="12" height="13"></canvas>
+        </a>
+
         <nav class="signpost" aria-label="Sections">
             <div class="signpost__sign">
-            <span class="signpost__pole" aria-hidden="true"></span>
-            <p class="signpost__plate">Zürich <span>408 m</span></p>
-            <ul class="signpost__arms">
-                <li><a class="arm" href="#data"><span class="arm__to">Data &amp; analytics</span><span class="arm__info">Digitec Galaxus</span></a></li>
-                <li><a class="arm" href="#web"><span class="arm__to">Websites</span><span class="arm__info">bug-busters.ch</span></a></li>
-                <li><a class="arm" href="#certs"><span class="arm__to">Certifications</span><span class="arm__info">8 earned</span></a></li>
-                <li><a class="arm" href="#contact"><span class="arm__to">Get in touch</span><span class="arm__info">LinkedIn</span></a></li>
-            </ul>
+                <span class="signpost__pole" aria-hidden="true"></span>
+                <p class="signpost__plate">Zürich <span>408 m</span></p>
+                <ul class="signpost__arms">
+                    <li><a class="arm" href="#data"><span class="arm__to">Data &amp; analytics</span><span class="arm__info">Digitec Galaxus</span></a></li>
+                    <li><a class="arm" href="#web"><span class="arm__to">Websites</span><span class="arm__info">bug-busters.ch</span></a></li>
+                    <li><a class="arm" href="#certs"><span class="arm__to">Certifications</span><span class="arm__info">8 earned</span></a></li>
+                    <li><a class="arm" href="#play"><span class="arm__to">Take a break</span><span class="arm__info">Play</span></a></li>
+                    <li><a class="arm" href="#contact"><span class="arm__to">Get in touch</span><span class="arm__info">LinkedIn</span></a></li>
+                </ul>
             </div>
         </nav>
     </header>
 
     <main>
+        <svg class="trail" viewBox="0 0 60 1000" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+                <mask id="trail-reveal" maskUnits="userSpaceOnUse">
+                    <rect class="trail__reveal" x="-20" y="0" width="100" height="1000" fill="#fff" />
+                </mask>
+            </defs>
+            <path class="trail__path" mask="url(#trail-reveal)" d="M30 0 C 52 60, 8 120, 30 180 S 54 300, 28 360 S 6 480, 32 540 S 54 660, 26 720 S 8 840, 30 900 S 44 970, 30 1000" />
+        </svg>
         <section class="block" id="data" aria-labelledby="data-title">
             <h2 id="data-title">Data &amp; analytics</h2>
             <div class="block__body">
@@ -56,6 +77,19 @@
             <h2 id="web-title">Websites</h2>
             <div class="block__body">
                 <a class="feature" href="https://bug-busters.ch">
+                    <svg class="beetle" viewBox="0 0 120 140" aria-hidden="true">
+                        <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M50 30 C 44 18, 36 12, 28 10 M70 30 C 76 18, 84 12, 92 10" />
+                            <path d="M40 62 L 20 52 L 10 58 M38 82 L 16 84 L 8 94 M42 102 L 24 116 L 22 128 M80 62 L 100 52 L 110 58 M82 82 L 104 84 L 112 94 M78 102 L 96 116 L 98 128" />
+                            <ellipse cx="60" cy="38" rx="14" ry="11" />
+                            <path class="beetle__shell" d="M60 48 C 34 48, 30 74, 32 92 C 34 116, 48 128, 60 128 C 72 128, 86 116, 88 92 C 90 74, 86 48, 60 48 Z" />
+                            <path d="M60 50 L 60 127" />
+                        </g>
+                        <circle cx="46" cy="74" r="4" fill="currentColor" />
+                        <circle cx="74" cy="86" r="5" fill="currentColor" />
+                        <circle cx="48" cy="104" r="4.5" fill="currentColor" />
+                        <circle cx="72" cy="110" r="3.5" fill="currentColor" />
+                    </svg>
                     <span class="feature__name">bug-busters.ch</span>
                     <span class="feature__desc">I own and develop bug-busters.ch, the website of a certified pest control service. Design, build and hosting are all mine.</span>
                     <span class="feature__cta">Visit bug-busters.ch</span>
@@ -94,19 +128,40 @@
             </div>
         </section>
 
+        <section class="block" id="play" aria-labelledby="play-title">
+            <h2 id="play-title">Take a break</h2>
+            <div class="block__body block__body--wide">
+                <p class="block__lead">Computers, games and tech have always been my thing, so this site comes with a small game. Help the hiker over the bugs on the trail.</p>
+                <div class="game">
+                    <button class="game__stage" type="button" aria-describedby="game-status">
+                        <canvas class="game__canvas" width="240" height="90" aria-hidden="true"></canvas>
+                        <span class="visually-hidden">Trail game. Press space or tap to jump.</span>
+                    </button>
+                    <div class="game__hud">
+                        <p class="game__score">Score <span data-score>0</span></p>
+                        <p class="game__best">Best <span data-best>0</span></p>
+                    </div>
+                    <p class="game__status" id="game-status" aria-live="polite" data-status>Press space or tap the trail to start.</p>
+                </div>
+            </div>
+        </section>
+
         <section class="block" id="me" aria-labelledby="me-title">
             <h2 id="me-title">Off the clock</h2>
             <div class="block__body">
-                <p>I speak Swiss German, German and Albanian natively, work fluently in English, and get by well in French. When I’m not at a screen I’m travelling, gaming, or on the basketball court and in the gym.</p>
+                <p>I speak Swiss German, German and Albanian natively, work fluently in English, and get by well in French. When I’m not at a screen I’m travelling, or on the basketball court and in the gym.</p>
             </div>
         </section>
     </main>
 
     <footer class="footer" id="contact">
+        <img class="footer__ridge" src="assets/img/ridge-footer.svg" alt="" aria-hidden="true">
         <p class="footer__line">Want to talk data, or need a website?</p>
         <a class="footer__link" href="https://www.linkedin.com/in/agagica/">Message me on LinkedIn</a>
         <p class="footer__small">© 2026 Arian Gagica</p>
     </footer>
+    <script src="assets/js/scenery.js" defer></script>
+    <script src="assets/js/game.js" defer></script>
 </body>
 
 </html>

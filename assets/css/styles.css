@@ -1,11 +1,13 @@
-/* Palette: Swiss hiking signage on map paper */
+/* Swiss travel poster up top, hiking map below */
 :root {
+	--sky: #bfdce5;
 	--paper: #eef0e9;
 	--ink: #000;
 	--sign: #ffcc00;
 	--plate: #fff;
+	--fir: #1f3d30;
 	--red: #d52b1e;
-	--grey: #57605a;
+	--grey: #4f5952;
 	--rule: #cfd4cb;
 
 	--gutter: clamp(1.25rem, 5vw, 4.5rem);
@@ -47,66 +49,177 @@ a {
 	text-underline-offset: 0.2em;
 }
 
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
 a:focus-visible {
 	outline: 3px solid var(--ink);
 	outline-offset: 4px;
 }
 
-/* Hero */
+/* ---------- Hero: the poster ---------- */
 
 .hero {
-	display: grid;
-	grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-	gap: var(--gutter);
-	align-items: end;
-	padding: clamp(2.5rem, 7vw, 5rem) var(--gutter) 0;
-	min-height: min(100svh, 48rem);
+	position: relative;
+	height: clamp(40rem, 100svh, 60rem);
+	background: var(--sky);
+	overflow: hidden;
+	isolation: isolate;
 }
 
-.hero__intro {
-	padding-bottom: clamp(2.5rem, 7vw, 5rem);
+/* print grain over the whole poster */
+.hero::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: 8;
+	pointer-events: none;
+	opacity: 0.32;
+	mix-blend-mode: multiply;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.hero__top {
+	position: relative;
+	z-index: 5;
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	padding: clamp(1.25rem, 3vw, 2.25rem) var(--gutter);
 }
 
 .hero__photo {
-	width: 5.5rem;
-	height: 5.5rem;
+	flex: none;
+	width: 3.75rem;
+	height: 3.75rem;
 	object-fit: cover;
 	border-radius: 50%;
-	margin-bottom: 1.5rem;
-}
-
-h1 {
-	margin: 0;
-	font-family: var(--display);
-	font-weight: 800;
-	font-size: clamp(4.5rem, 14vw, 12rem);
-	line-height: 0.84;
-	letter-spacing: -0.01em;
-	text-transform: none;
+	border: 3px solid var(--plate);
 }
 
 .hero__lede {
-	max-width: 28ch;
-	margin: clamp(2rem, 4vw, 3.25rem) 0 0;
-	font-size: clamp(1.2rem, 2vw, 1.45rem);
+	margin: 0;
+	max-width: 34ch;
+	font-size: clamp(1rem, 1.4vw, 1.15rem);
 	line-height: 1.4;
 	font-weight: 500;
 }
 
-/* Signpost */
+.sun {
+	position: absolute;
+	z-index: 0;
+	right: 18%;
+	top: 13%;
+	width: clamp(7rem, 15vw, 14rem);
+	height: auto;
+	image-rendering: pixelated;
+}
+
+.layer {
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	width: 100%;
+	object-fit: cover;
+	object-position: center bottom;
+	animation: rise 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.layer--far {
+	z-index: 1;
+	height: 100%;
+}
+
+.layer--mid {
+	z-index: 3;
+	height: 100%;
+	animation-delay: 0.12s;
+}
+
+.layer--near {
+	z-index: 4;
+	height: 50%;
+	animation-delay: 0.24s;
+}
+
+@keyframes rise {
+	from {
+		transform: translateY(12%);
+	}
+}
+
+h1 {
+	position: absolute;
+	z-index: 2;
+	left: var(--gutter);
+	top: 32%;
+	margin: 0;
+	font-family: var(--display);
+	font-weight: 800;
+	font-size: clamp(5rem, 15.5vw, 17rem);
+	line-height: 0.8;
+	letter-spacing: -0.01em;
+	white-space: nowrap;
+	animation: rise-name 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes rise-name {
+	from {
+		transform: translateY(40%);
+		opacity: 0;
+	}
+}
+
+/* ---------- Pixel hiker ---------- */
+
+.hiker {
+	position: absolute;
+	z-index: 7;
+	bottom: clamp(0.75rem, 2.5vh, 1.5rem);
+	right: calc(var(--gutter) + min(27rem, 42vw) + 1.5rem);
+	display: block;
+	animation: walk-in 3s linear 1.4s both;
+}
+
+.hiker__sprite {
+	display: block;
+	width: 60px;
+	height: 65px;
+	image-rendering: pixelated;
+}
+
+.hiker:hover,
+.hiker:focus-visible {
+	translate: 0 -6px;
+}
+
+@keyframes walk-in {
+	from {
+		transform: translateX(-40vw);
+	}
+}
+
+/* ---------- Signpost ---------- */
 
 .signpost {
-	align-self: stretch;
-	display: flex;
-	flex-direction: column;
-	justify-content: flex-end;
+	position: absolute;
+	z-index: 6;
+	right: var(--gutter);
+	bottom: 0;
+	width: min(27rem, 42vw);
 }
 
 .signpost__sign {
-	--pole: 1.4rem;
-	--pole-x: 5rem;
+	--pole: 1.25rem;
+	--pole-x: 3.5rem;
 	position: relative;
-	padding-bottom: clamp(6rem, 18vh, 12rem);
+	padding-bottom: clamp(2rem, 6vh, 4rem);
 }
 
 .signpost__pole {
@@ -115,27 +228,27 @@ h1 {
 	top: 1rem;
 	bottom: 0;
 	width: var(--pole);
-	background: linear-gradient(90deg, #858c87, #c9cec9 45%, #737a75);
+	background: linear-gradient(90deg, #7d847f, #c9cec9 45%, #6b726d);
 }
 
 .signpost__plate {
 	position: relative;
 	display: inline-block;
-	margin: 0 0 0.6rem calc(var(--pole-x) + var(--pole) / 2);
+	margin: 0 0 0.5rem calc(var(--pole-x) + var(--pole) / 2);
 	transform: translateX(-50%);
-	padding: 0.3rem 0.9rem 0.35rem;
+	padding: 0.25rem 0.85rem 0.3rem;
 	background: var(--plate);
 	border: 2px solid var(--ink);
 	font-family: var(--display);
 	font-weight: 600;
-	font-size: 1.5rem;
+	font-size: 1.35rem;
 	line-height: 1.1;
 	white-space: nowrap;
 }
 
 .signpost__plate span {
-	font-size: 1.1rem;
-	margin-left: 0.4rem;
+	font-size: 1rem;
+	margin-left: 0.35rem;
 }
 
 .signpost__arms {
@@ -144,30 +257,31 @@ h1 {
 	margin: 0 0 0 var(--pole-x);
 	padding: 0;
 	display: grid;
-	gap: 0.6rem;
+	gap: 0.5rem;
 }
 
 .arm {
-	--tip: 2.1rem;
+	--tip: 1.9rem;
 	display: flex;
 	align-items: baseline;
 	justify-content: space-between;
-	gap: 1rem;
-	width: 100%;
-	max-width: 32rem;
-	padding: 0.7rem calc(var(--tip) + 0.75rem) 0.7rem 1.1rem;
+	gap: 0.75rem;
+	padding: 0.6rem calc(var(--tip) + 0.6rem) 0.6rem 1rem;
 	background: var(--sign);
 	color: var(--ink);
 	text-decoration: none;
 	clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%);
+	box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.12);
 	transition: transform 0.25s cubic-bezier(0.3, 0.7, 0.3, 1);
-	animation: swing 0.55s cubic-bezier(0.2, 0.8, 0.3, 1.15) both;
 	transform-origin: left center;
+	animation: swing 0.55s cubic-bezier(0.2, 0.8, 0.3, 1.15) both;
+	animation-delay: 0.9s;
 }
 
-.signpost__arms li:nth-child(2) .arm { animation-delay: 0.08s; }
-.signpost__arms li:nth-child(3) .arm { animation-delay: 0.16s; }
-.signpost__arms li:nth-child(4) .arm { animation-delay: 0.24s; }
+.signpost__arms li:nth-child(2) .arm { animation-delay: 0.98s; }
+.signpost__arms li:nth-child(3) .arm { animation-delay: 1.06s; }
+.signpost__arms li:nth-child(4) .arm { animation-delay: 1.14s; }
+.signpost__arms li:nth-child(5) .arm { animation-delay: 1.22s; }
 
 .arm:hover {
 	transform: translateX(0.6rem);
@@ -182,7 +296,7 @@ h1 {
 .arm__to {
 	font-family: var(--display);
 	font-weight: 800;
-	font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+	font-size: clamp(1.3rem, 1.9vw, 1.7rem);
 	line-height: 1.1;
 	white-space: nowrap;
 }
@@ -190,7 +304,7 @@ h1 {
 .arm__info {
 	font-family: var(--display);
 	font-weight: 600;
-	font-size: 1.15rem;
+	font-size: 1.05rem;
 	white-space: nowrap;
 }
 
@@ -201,30 +315,50 @@ h1 {
 	}
 }
 
-/* Content blocks */
+/* ---------- Main: the hiking map ---------- */
 
 main {
-	border-top: 2px solid var(--ink);
+	position: relative;
+	background-color: var(--paper);
+	background-image: url('../img/contours.svg');
+	background-size: 1500px auto;
+	background-position: 30% 0;
 }
+
+.trail {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: var(--gutter);
+	height: 100%;
+	overflow: visible;
+	pointer-events: none;
+}
+
+.trail__path {
+	fill: none;
+	stroke: var(--red);
+	stroke-width: 3px;
+	stroke-dasharray: 9 7;
+	stroke-linecap: round;
+	vector-effect: non-scaling-stroke;
+}
+
 
 .block {
 	display: grid;
 	grid-template-columns: minmax(12rem, 1fr) 2.4fr;
 	gap: 1.25rem var(--gutter);
-	padding: clamp(3rem, 7vw, 5.5rem) var(--gutter);
+	padding: clamp(3.5rem, 8vw, 6.5rem) var(--gutter);
 	scroll-margin-top: 1rem;
-}
-
-.block + .block {
-	border-top: 1px solid var(--rule);
 }
 
 .block h2 {
 	margin: 0;
 	font-family: var(--display);
 	font-weight: 800;
-	font-size: clamp(2rem, 3.6vw, 2.75rem);
-	line-height: 1;
+	font-size: clamp(2.25rem, 4.2vw, 3.5rem);
+	line-height: 0.95;
 }
 
 .block__body {
@@ -240,8 +374,7 @@ main {
 	line-height: 1.45;
 }
 
-/* Career route: a real sequence, so it is an ordered list */
-
+/* career route: a real sequence */
 .route {
 	list-style: none;
 	margin: 2.25rem 0 0;
@@ -288,20 +421,46 @@ main {
 	color: var(--ink);
 }
 
-/* Feature: bug-busters.ch */
-
+/* bug-busters.ch */
 .feature {
 	display: grid;
-	gap: 1rem;
+	grid-template-columns: auto 1fr;
+	align-items: center;
+	gap: 1rem 1.5rem;
 	text-decoration: none;
+}
+
+.beetle {
+	width: clamp(4rem, 8vw, 6.5rem);
+	height: auto;
+	color: var(--ink);
+	transform-origin: 50% 60%;
+}
+
+.beetle__shell {
+	fill: var(--sign);
+}
+
+.feature:hover .beetle {
+	animation: scuttle 0.5s ease-in-out;
+}
+
+@keyframes scuttle {
+	25% { transform: rotate(-8deg) translateX(-3px); }
+	75% { transform: rotate(8deg) translateX(3px); }
 }
 
 .feature__name {
 	font-family: var(--display);
 	font-weight: 800;
-	font-size: clamp(3rem, 8vw, 5.5rem);
+	font-size: clamp(2.4rem, 5.6vw, 5rem);
 	line-height: 0.95;
-	overflow-wrap: anywhere;
+	white-space: nowrap;
+}
+
+.feature__desc,
+.feature__cta {
+	grid-column: 1 / -1;
 }
 
 .feature__desc {
@@ -322,8 +481,56 @@ main {
 	color: var(--red);
 }
 
-/* Certifications */
+/* trail game */
+.block__body--wide {
+	max-width: 46rem;
+}
 
+.game {
+	margin-top: 2rem;
+}
+
+.game__stage {
+	display: block;
+	width: 100%;
+	padding: 0;
+	border: 3px solid var(--ink);
+	background: var(--sky);
+	cursor: pointer;
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.game__stage:focus-visible {
+	outline: 3px solid var(--red);
+	outline-offset: 3px;
+}
+
+.game__canvas {
+	display: block;
+	width: 100%;
+	height: auto;
+	image-rendering: pixelated;
+}
+
+.game__hud {
+	display: flex;
+	justify-content: space-between;
+	margin-top: 0.75rem;
+	font-family: 'Silkscreen', monospace;
+	font-size: 1rem;
+}
+
+.game__hud p {
+	margin: 0;
+}
+
+.game__status {
+	margin-top: 0.35rem !important;
+	color: var(--grey);
+}
+
+/* certifications */
 .certs {
 	margin: 0;
 	display: grid;
@@ -350,11 +557,24 @@ main {
 	color: var(--ink);
 }
 
-/* Footer */
+/* ---------- Footer: the valley at dusk ---------- */
 
 .footer {
-	padding: clamp(3.5rem, 9vw, 7rem) var(--gutter) 2rem;
-	background: var(--sign);
+	position: relative;
+	margin-top: clamp(4rem, 9vw, 7rem);
+	padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter) 2rem;
+	background: var(--fir);
+	color: var(--paper);
+}
+
+.footer__ridge {
+	position: absolute;
+	left: 0;
+	bottom: calc(100% - 1px);
+	width: 100%;
+	height: clamp(4rem, 9vw, 7rem);
+	object-fit: cover;
+	object-position: center bottom;
 }
 
 .footer__line {
@@ -368,7 +588,8 @@ main {
 	font-weight: 800;
 	font-size: clamp(2.5rem, 7vw, 5rem);
 	line-height: 1;
-	text-decoration-color: var(--ink);
+	color: var(--sign);
+	text-decoration-color: var(--sign);
 	text-decoration-thickness: 4px;
 	text-underline-offset: 0.12em;
 }
@@ -377,33 +598,73 @@ main {
 	text-decoration-thickness: 7px;
 }
 
+.footer__link:focus-visible {
+	outline-color: var(--sign);
+}
+
 .footer__small {
 	margin: clamp(3rem, 8vw, 5rem) 0 0;
 	font-size: 0.9rem;
+	opacity: 0.75;
 }
 
-/* Small screens */
+/* ---------- Small screens ---------- */
 
 @media (max-width: 800px) {
 	.hero {
-		grid-template-columns: 1fr;
-		min-height: 0;
-		gap: 0;
+		height: clamp(44rem, 100svh, 56rem);
 	}
 
-	.hero__intro {
-		padding-bottom: 2.5rem;
+	h1 {
+		top: 22%;
+		font-size: 27vw;
+		line-height: 0.82;
+	}
+
+	h1 span {
+		display: block;
+	}
+
+	.sun {
+		right: 8%;
+		top: 18%;
+		width: 26vw;
+	}
+
+	.layer--mid {
+		height: 96%;
+	}
+
+	.layer--near {
+		height: 34%;
+	}
+
+	.signpost {
+		left: var(--gutter);
+		right: var(--gutter);
+		width: auto;
 	}
 
 	.signpost__sign {
-		--pole-x: 3.6rem;
-		padding-bottom: 3rem;
+		--pole-x: 3rem;
+		padding-bottom: 1.5rem;
+	}
+
+	.hiker {
+		right: auto;
+		left: calc(var(--gutter) - 0.25rem);
+		bottom: 0.4rem;
+	}
+
+	.hiker__sprite {
+		width: 40px;
+		height: 43px;
 	}
 
 	.arm {
-		--tip: 1.6rem;
+		--tip: 1.5rem;
 		gap: 0.6rem;
-		padding-left: 0.9rem;
+		padding-left: 0.85rem;
 	}
 
 	.arm__to {
@@ -412,6 +673,10 @@ main {
 
 	.arm__info {
 		font-size: 1rem;
+	}
+
+	.trail {
+		display: none;
 	}
 
 	.block {
@@ -424,8 +689,15 @@ main {
 		scroll-behavior: auto;
 	}
 
-	.arm {
+	.layer,
+	h1,
+	.hiker,
+	.arm,
+	.feature:hover .beetle {
 		animation: none;
+	}
+
+	.arm {
 		transition: none;
 	}
 }
