@@ -35,6 +35,7 @@ body {
 	font-family: var(--text);
 	font-size: 1.125rem;
 	line-height: 1.55;
+	padding-bottom: 4.25rem; /* room for the course bar */
 }
 
 img {
@@ -176,9 +177,9 @@ h1 {
 	}
 }
 
-/* ---------- Pixel hiker ---------- */
+/* ---------- Pixel runner ---------- */
 
-.hiker {
+.runner {
 	position: absolute;
 	z-index: 7;
 	bottom: clamp(0.75rem, 2.5vh, 1.5rem);
@@ -187,15 +188,15 @@ h1 {
 	animation: walk-in 3s linear 1.4s both;
 }
 
-.hiker__sprite {
+.runner__sprite {
 	display: block;
 	width: 60px;
 	height: 65px;
 	image-rendering: pixelated;
 }
 
-.hiker:hover,
-.hiker:focus-visible {
+.runner:hover,
+.runner:focus-visible {
 	translate: 0 -6px;
 }
 
@@ -346,6 +347,7 @@ main {
 
 
 .block {
+	position: relative;
 	display: grid;
 	grid-template-columns: minmax(12rem, 1fr) 2.4fr;
 	gap: 1.25rem var(--gutter);
@@ -372,6 +374,23 @@ main {
 .block__lead {
 	font-size: 1.3rem;
 	line-height: 1.45;
+}
+
+/* white-red-white blaze where each section meets the trail */
+.block::before {
+	content: '';
+	position: absolute;
+	left: calc(var(--gutter) / 2 - 12px);
+	top: calc(clamp(3.5rem, 8vw, 6.5rem) + 0.7rem);
+	width: 24px;
+	height: 18px;
+	background: linear-gradient(#fff 0 33%, var(--red) 33% 67%, #fff 67%);
+	border-radius: 3px;
+	box-shadow: 0 0 0 3px #9aa19b;
+}
+
+.block__more {
+	margin-top: 1rem !important;
 }
 
 /* career route: a real sequence */
@@ -530,31 +549,213 @@ main {
 	color: var(--grey);
 }
 
-/* certifications */
-.certs {
-	margin: 0;
+/* certifications as finisher medals */
+.medals {
+	list-style: none;
+	margin: 2.5rem 0 0;
+	padding: 0;
 	display: grid;
-	gap: 1.75rem;
+	grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+	gap: 2.75rem 1.5rem;
 }
 
-.certs dt {
+.medal {
+	--ribbon: var(--red);
+	display: grid;
+	justify-items: center;
+	align-content: start;
+	text-align: center;
+	transform-origin: 50% 0;
+}
+
+.medal--ms { --ribbon: #3f6b79; }
+.medal--tuv { --ribbon: var(--fir); }
+.medal--aws { --ribbon: var(--red); }
+.medal--snow { --ribbon: #5b9cc4; }
+.medal--mstr { --ribbon: #000; }
+
+.medal:hover {
+	animation: medal-swing 0.9s ease-out;
+}
+
+@keyframes medal-swing {
+	20% { transform: rotate(7deg); }
+	45% { transform: rotate(-5deg); }
+	70% { transform: rotate(2.5deg); }
+}
+
+.medal__ribbon {
+	width: 3.25rem;
+	height: 3.75rem;
+	background: linear-gradient(90deg, var(--ribbon) 0 34%, #fff 34% 66%, var(--ribbon) 66%);
+	clip-path: polygon(0 0, 100% 0, 72% 100%, 28% 100%);
+}
+
+.medal__disc {
+	display: grid;
+	place-items: center;
+	width: 5.25rem;
+	height: 5.25rem;
+	margin-top: -0.4rem;
+	border-radius: 50%;
+	background: radial-gradient(circle at 35% 30%, #ffe680, var(--sign) 55%, #e0a800);
+	box-shadow: inset 0 0 0 4px #c98f00, inset 0 0 0 7px #ffe066;
+}
+
+.medal__year {
+	font-family: var(--display);
+	font-weight: 800;
+	font-size: 1.6rem;
+	line-height: 1;
+	color: #5a3f00;
+}
+
+.medal__name {
+	margin-top: 0.85rem;
 	font-weight: 600;
-	margin-bottom: 0.35rem;
+	font-size: 1rem;
+	line-height: 1.3;
 }
 
-.certs dd {
-	margin: 0;
-	display: flex;
-	justify-content: space-between;
-	gap: 1.5rem;
-	padding: 0.4rem 0;
-	border-bottom: 1px solid var(--rule);
+.medal__issuer {
+	margin-top: 0.2rem;
+	font-size: 0.9rem;
 	color: var(--grey);
 }
 
-.certs dd span {
-	font-variant-numeric: tabular-nums;
-	color: var(--ink);
+/* ---------- Course bar ---------- */
+
+.course {
+	position: fixed;
+	z-index: 50;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	align-items: end;
+	gap: 1.25rem;
+	padding: 0.55rem var(--gutter) 0.6rem;
+	background: var(--paper);
+	border-top: 2px solid var(--ink);
+	transform: translateY(110%);
+	transition: transform 0.35s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.course.is-visible,
+.course:focus-within {
+	transform: none;
+}
+
+.course__end {
+	font-family: var(--display);
+	font-weight: 800;
+	font-size: 1.05rem;
+	line-height: 1;
+	padding-bottom: 0.1rem;
+}
+
+.course__track {
+	position: relative;
+	height: 2.6rem;
+}
+
+.course__profile {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+}
+
+.course__fill {
+	fill: var(--fir);
+	opacity: 0.14;
+}
+
+.course__line {
+	fill: none;
+	stroke: var(--ink);
+	stroke-width: 1.5px;
+	vector-effect: non-scaling-stroke;
+}
+
+.course__done {
+	fill: none;
+	stroke: var(--red);
+	stroke-width: 3.5px;
+	stroke-linejoin: round;
+	vector-effect: non-scaling-stroke;
+}
+
+.course__checkpoints {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.course__checkpoints li {
+	position: absolute;
+	transform: translate(-1px, -100%);
+}
+
+.course__checkpoints a {
+	position: relative;
+	display: block;
+	width: 1.5rem;
+	height: 1.5rem;
+}
+
+/* flag pole */
+.course__checkpoints a::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	width: 2px;
+	height: 1.3rem;
+	background: var(--ink);
+}
+
+/* pennant */
+.course__checkpoints a::after {
+	content: '';
+	position: absolute;
+	left: 2px;
+	top: 0.2rem;
+	width: 0.85rem;
+	height: 0.6rem;
+	background: var(--sign);
+	clip-path: polygon(0 0, 100% 50%, 0 100%);
+	transition: transform 0.2s;
+	transform-origin: left center;
+}
+
+.course__checkpoints li.is-passed a::after {
+	background: var(--red);
+}
+
+.course__checkpoints a:hover::after {
+	transform: scale(1.4);
+}
+
+.course__checkpoints a:focus-visible {
+	outline-offset: 2px;
+}
+
+.course__runner {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 24px;
+	height: 26px;
+	margin: -25px 0 0 -12px;
+	image-rendering: pixelated;
+	pointer-events: none;
+}
+
+.course__runner.is-back {
+	transform: scaleX(-1);
 }
 
 /* ---------- Footer: the valley at dusk ---------- */
@@ -650,13 +851,13 @@ main {
 		padding-bottom: 1.5rem;
 	}
 
-	.hiker {
+	.runner {
 		right: auto;
 		left: calc(var(--gutter) - 0.25rem);
 		bottom: 0.4rem;
 	}
 
-	.hiker__sprite {
+	.runner__sprite {
 		width: 40px;
 		height: 43px;
 	}
@@ -675,8 +876,17 @@ main {
 		font-size: 1rem;
 	}
 
-	.trail {
+	.trail,
+	.block::before {
 		display: none;
+	}
+
+	.course {
+		gap: 0.75rem;
+	}
+
+	.course__end {
+		font-size: 0.9rem;
 	}
 
 	.block {
@@ -691,13 +901,14 @@ main {
 
 	.layer,
 	h1,
-	.hiker,
+	.runner,
 	.arm,
 	.feature:hover .beetle {
 		animation: none;
 	}
 
-	.arm {
+	.arm,
+	.course {
 		transition: none;
 	}
 }

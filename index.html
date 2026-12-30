@@ -19,7 +19,7 @@
     <header class="hero">
         <div class="hero__top">
             <img class="hero__photo" src="assets/img/profile.jpg" alt="Portrait of Arian Gagica" width="640" height="651">
-            <p class="hero__lede">Data analyst at Digitec Galaxus. Websites on the side. Grew up in Glarus, now based around Zürich.</p>
+            <p class="hero__lede">Data analyst at Digitec Galaxus. Websites on the side, running whenever I can. Grew up in Glarus, now based around Zürich.</p>
         </div>
 
         <div class="scene" aria-hidden="true">
@@ -31,8 +31,8 @@
 
         <h1>Arian <span>Gagica</span></h1>
 
-        <a class="hiker" href="#play" aria-label="Play the trail game">
-            <canvas class="hiker__sprite" width="12" height="13"></canvas>
+        <a class="runner" href="#play" aria-label="Play the trail game">
+            <canvas class="runner__sprite" width="12" height="13"></canvas>
         </a>
 
         <nav class="signpost" aria-label="Sections">
@@ -99,39 +99,65 @@
 
         <section class="block" id="certs" aria-labelledby="certs-title">
             <h2 id="certs-title">Certifications</h2>
-            <div class="block__body">
-                <dl class="certs">
-                    <div class="certs__group">
-                        <dt>Microsoft</dt>
-                        <dd>Fabric Analytics Engineer Associate <span>2024</span></dd>
-                        <dd>Power BI Data Analyst Associate <span>2024</span></dd>
-                        <dd>Azure AI Fundamentals <span>2021</span></dd>
-                        <dd>Azure Data Fundamentals <span>2021</span></dd>
-                    </div>
-                    <div class="certs__group">
-                        <dt>Amazon Web Services</dt>
-                        <dd>Certified Cloud Practitioner <span>2023</span></dd>
-                    </div>
-                    <div class="certs__group">
-                        <dt>Snowflake</dt>
-                        <dd>Hands On Essentials: Data Warehouse <span>2023</span></dd>
-                    </div>
-                    <div class="certs__group">
-                        <dt>TÜV SÜD</dt>
-                        <dd>HERMES 2022 Foundation <span>2024</span></dd>
-                    </div>
-                    <div class="certs__group">
-                        <dt>MicroStrategy</dt>
-                        <dd>Certified Analyst <span>2021</span></dd>
-                    </div>
-                </dl>
+            <div class="block__body block__body--wide">
+                <p class="block__lead">Eight finisher medals so far, newest first.</p>
+                <ul class="medals">
+                    <li class="medal medal--ms">
+                        <span class="medal__ribbon" aria-hidden="true"></span>
+                        <span class="medal__disc"><span class="medal__year">2024</span></span>
+                        <span class="medal__name">Fabric Analytics Engineer Associate</span>
+                        <span class="medal__issuer">Microsoft</span>
+                    </li>
+                    <li class="medal medal--ms">
+                        <span class="medal__ribbon" aria-hidden="true"></span>
+                        <span class="medal__disc"><span class="medal__year">2024</span></span>
+                        <span class="medal__name">Power BI Data Analyst Associate</span>
+                        <span class="medal__issuer">Microsoft</span>
+                    </li>
+                    <li class="medal medal--tuv">
+                        <span class="medal__ribbon" aria-hidden="true"></span>
+                        <span class="medal__disc"><span class="medal__year">2024</span></span>
+                        <span class="medal__name">HERMES 2022 Foundation</span>
+                        <span class="medal__issuer">TÜV SÜD</span>
+                    </li>
+                    <li class="medal medal--aws">
+                        <span class="medal__ribbon" aria-hidden="true"></span>
+                        <span class="medal__disc"><span class="medal__year">2023</span></span>
+                        <span class="medal__name">Certified Cloud Practitioner</span>
+                        <span class="medal__issuer">Amazon Web Services</span>
+                    </li>
+                    <li class="medal medal--snow">
+                        <span class="medal__ribbon" aria-hidden="true"></span>
+                        <span class="medal__disc"><span class="medal__year">2023</span></span>
+                        <span class="medal__name">Hands On Essentials: Data Warehouse</span>
+                        <span class="medal__issuer">Snowflake</span>
+                    </li>
+                    <li class="medal medal--ms">
+                        <span class="medal__ribbon" aria-hidden="true"></span>
+                        <span class="medal__disc"><span class="medal__year">2021</span></span>
+                        <span class="medal__name">Azure AI Fundamentals</span>
+                        <span class="medal__issuer">Microsoft</span>
+                    </li>
+                    <li class="medal medal--ms">
+                        <span class="medal__ribbon" aria-hidden="true"></span>
+                        <span class="medal__disc"><span class="medal__year">2021</span></span>
+                        <span class="medal__name">Azure Data Fundamentals</span>
+                        <span class="medal__issuer">Microsoft</span>
+                    </li>
+                    <li class="medal medal--mstr">
+                        <span class="medal__ribbon" aria-hidden="true"></span>
+                        <span class="medal__disc"><span class="medal__year">2021</span></span>
+                        <span class="medal__name">Certified Analyst</span>
+                        <span class="medal__issuer">MicroStrategy</span>
+                    </li>
+                </ul>
             </div>
         </section>
 
         <section class="block" id="play" aria-labelledby="play-title">
             <h2 id="play-title">Take a break</h2>
             <div class="block__body block__body--wide">
-                <p class="block__lead">Computers, games and tech have always been my thing, so this site comes with a small game. Help the hiker over the bugs on the trail.</p>
+                <p class="block__lead">Computers, games and tech have always been my thing, so this site comes with a small game. Help the runner over the bugs on the trail.</p>
                 <div class="game">
                     <button class="game__stage" type="button" aria-describedby="game-status">
                         <canvas class="game__canvas" width="240" height="90" aria-hidden="true"></canvas>
@@ -147,21 +173,45 @@
         </section>
 
         <section class="block" id="me" aria-labelledby="me-title">
-            <h2 id="me-title">Off the clock</h2>
+            <h2 id="me-title">On the run</h2>
             <div class="block__body">
-                <p>I speak Swiss German, German and Albanian natively, work fluently in English, and get by well in French. When I’m not at a screen I’m travelling, or on the basketball court and in the gym.</p>
+                <p class="block__lead">Running is how I switch off. Lace up, head out, and let the kilometres sort out whatever the day left behind.</p>
+                <p class="block__more">When I’m not out on a run, I’m travelling, shooting hoops or in the gym. I speak Swiss German, German and Albanian natively, work fluently in English, and get by well in French.</p>
             </div>
         </section>
     </main>
 
     <footer class="footer" id="contact">
         <img class="footer__ridge" src="assets/img/ridge-footer.svg" alt="" aria-hidden="true">
-        <p class="footer__line">Want to talk data, or need a website?</p>
+        <p class="footer__line">You made it to the finish. Want to talk data, or need a website?</p>
         <a class="footer__link" href="https://www.linkedin.com/in/agagica/">Message me on LinkedIn</a>
         <p class="footer__small">© 2026 Arian Gagica</p>
     </footer>
+    <nav class="course" aria-label="Course: jump to a section">
+        <span class="course__end">Glarus</span>
+        <div class="course__track">
+            <svg class="course__profile" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
+                <path class="course__fill" d="" />
+                <path class="course__line" d="" />
+                <path class="course__done" d="" />
+            </svg>
+            <ol class="course__checkpoints">
+                <li><a href="#data" title="Data &amp; analytics"><span class="visually-hidden">Data &amp; analytics</span></a></li>
+                <li><a href="#web" title="Websites"><span class="visually-hidden">Websites</span></a></li>
+                <li><a href="#certs" title="Certifications"><span class="visually-hidden">Certifications</span></a></li>
+                <li><a href="#play" title="Take a break"><span class="visually-hidden">Take a break</span></a></li>
+                <li><a href="#me" title="On the run"><span class="visually-hidden">On the run</span></a></li>
+                <li><a href="#contact" title="Finish"><span class="visually-hidden">Finish</span></a></li>
+            </ol>
+            <canvas class="course__runner" width="12" height="13" aria-hidden="true"></canvas>
+        </div>
+        <span class="course__end">Zürich</span>
+    </nav>
+
+    <script src="assets/js/sprites.js" defer></script>
     <script src="assets/js/scenery.js" defer></script>
     <script src="assets/js/game.js" defer></script>
+    <script src="assets/js/course.js" defer></script>
 </body>
 
 </html>

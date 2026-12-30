@@ -1,71 +1,23 @@
-// Pixel hiker: walks into the poster on load, and stars in the trail game.
+// Pixel runner: jogs into the poster on load, and stars in the trail game.
 (function () {
 	'use strict';
 
-	var COLORS = {
-		r: '#d52b1e', // hat
-		s: '#f1c29a', // skin
-		k: '#000000',
-		y: '#ffcc00', // shirt
-		g: '#1f3d30', // backpack
-		b: '#3f6b79', // trousers
-		w: '#ffffff'
-	};
-
-	var BODY = [
-		'....rrrr....',
-		'...rrrrrr...',
-		'....rrrrrrr.',
-		'....sssks...',
-		'....sssss...',
-		'..gggyyyy...',
-		'..gggyyyys..',
-		'..gggyyyys..',
-		'..gggyyyy...'
-	];
-	var LEGS_A = ['.....bbbb...', '....bb..bb..', '...bb....bb.', '...kk....kk.'];
-	var LEGS_B = ['.....bbbb...', '.....bbbb...', '......bb....', '......kkk...'];
-	var LEGS_JUMP = ['.....bbbb...', '....bbbbbb..', '....kk..kk..', '............'];
-	var HIKER = {
-		a: BODY.concat(LEGS_A),
-		b: BODY.concat(LEGS_B),
-		jump: BODY.concat(LEGS_JUMP)
-	};
-
-	var BUG = [
-		'..k..k..',
-		'...kk...',
-		'kyykyyyk',
-		'.ykykyky',
-		'kyyykyyk',
-		'.kk..kk.'
-	];
+	var HIKER = window.PIXEL.RUNNER;
+	var BUG = window.PIXEL.BUG;
+	var drawSprite = window.PIXEL.draw;
 
 	var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-	function drawSprite(ctx, rows, x, y) {
-		for (var r = 0; r < rows.length; r++) {
-			var row = rows[r];
-			for (var c = 0; c < row.length; c++) {
-				var col = COLORS[row[c]];
-				if (col) {
-					ctx.fillStyle = col;
-					ctx.fillRect(Math.round(x) + c, Math.round(y) + r, 1, 1);
-				}
-			}
-		}
-	}
+	/* ---------- Hero runner ---------- */
 
-	/* ---------- Hero hiker ---------- */
-
-	var heroCanvas = document.querySelector('.hiker__sprite');
+	var heroCanvas = document.querySelector('.runner__sprite');
 	if (heroCanvas) {
 		var hctx = heroCanvas.getContext('2d');
 		var showFrame = function (rows) {
 			hctx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
 			drawSprite(hctx, rows, 0, 0);
 		};
-		showFrame(HIKER.a);
+		showFrame(HIKER.b);
 		if (!reduceMotion) {
 			var WALK_START = 1400;
 			var WALK_TIME = 3000;
@@ -73,10 +25,10 @@
 			var walk = function (now) {
 				var t = now - t0 - WALK_START;
 				if (t > WALK_TIME) {
-					showFrame(HIKER.a);
+					showFrame(HIKER.b);
 					return;
 				}
-				if (t > 0) showFrame(Math.floor(t / 160) % 2 ? HIKER.b : HIKER.a);
+				if (t > 0) showFrame(Math.floor(t / 110) % 2 ? HIKER.b : HIKER.a);
 				requestAnimationFrame(walk);
 			};
 			requestAnimationFrame(walk);
