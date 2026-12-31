@@ -11,8 +11,8 @@
     <link rel="alternate icon" href="favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Silkscreen&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Silkscreen&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css?v=2026-12-30">
 </head>
 
 <body>
@@ -30,6 +30,11 @@
         </div>
 
         <h1>Arian <span>Gagica</span></h1>
+
+        <div class="doodle doodle--hero" aria-hidden="true">
+            <span class="doodle__text">that’s me, warming up</span>
+            <svg class="doodle__ink" viewBox="0 0 120 90"><path pathLength="1" d="M8 8 C 46 2, 88 18, 100 66" /><path pathLength="1" d="M86 56 C 92 61, 97 66, 101 70 C 103 62, 105 55, 108 49" /></svg>
+        </div>
 
         <a class="runner" href="#play" aria-label="Play the trail game">
             <canvas class="runner__sprite" width="12" height="13"></canvas>
@@ -101,6 +106,10 @@
             <h2 id="certs-title">Certifications</h2>
             <div class="block__body block__body--wide">
                 <p class="block__lead">Eight finisher medals so far, newest first.</p>
+                <div class="doodle doodle--medals" aria-hidden="true">
+                    <span class="doodle__text">more to come</span>
+                    <svg class="doodle__ink" viewBox="0 0 90 60"><path pathLength="1" d="M10 10 L 14 22 M6 16 L 18 16 M70 38 L 73 46 M67 42 L 76 42 M40 4 C 52 12, 60 28, 58 50" /><path pathLength="1" d="M50 42 C 53 46, 56 49, 58 52 C 61 48, 63 44, 66 41" /></svg>
+                </div>
                 <ul class="medals">
                     <li class="medal medal--ms">
                         <span class="medal__ribbon" aria-hidden="true"></span>
@@ -159,6 +168,10 @@
             <div class="block__body block__body--wide">
                 <p class="block__lead">Computers, games and tech have always been my thing, so this site comes with a small game. Help the runner over the bugs on the trail.</p>
                 <div class="game">
+                    <div class="doodle doodle--game" aria-hidden="true">
+                        <span class="doodle__text">tap here to jump!</span>
+                        <svg class="doodle__ink" viewBox="0 0 90 70"><path pathLength="1" d="M78 6 C 70 30, 50 46, 14 58" /><path pathLength="1" d="M28 46 C 22 51, 17 55, 12 59 C 19 61, 26 63, 32 66" /></svg>
+                    </div>
                     <button class="game__stage" type="button" aria-describedby="game-status">
                         <canvas class="game__canvas" width="240" height="90" aria-hidden="true"></canvas>
                         <span class="visually-hidden">Trail game. Press space or tap to jump.</span>
@@ -174,9 +187,17 @@
 
         <section class="block" id="me" aria-labelledby="me-title">
             <h2 id="me-title">On the run</h2>
-            <div class="block__body">
+            <div class="block__body block__body--wide run">
+                <figure class="print">
+                    <span class="print__tape print__tape--left" aria-hidden="true"></span>
+                    <span class="print__tape print__tape--right" aria-hidden="true"></span>
+                    <img src="assets/img/running.jpg" alt="Arian running on an athletics track in neon-yellow shoes, glancing at his watch" width="560" height="700" loading="lazy">
+                    <figcaption>checking my pace (again)</figcaption>
+                </figure>
+                <div class="run__text">
                 <p class="block__lead">Running is how I switch off. Lace up, head out, and let the kilometres sort out whatever the day left behind.</p>
                 <p class="block__more">When I’m not out on a run, I’m travelling, shooting hoops or in the gym. I speak Swiss German, German and Albanian natively, work fluently in English, and get by well in French.</p>
+                </div>
             </div>
         </section>
     </main>
@@ -208,10 +229,11 @@
         <span class="course__end">Zürich</span>
     </nav>
 
-    <script src="assets/js/sprites.js" defer></script>
-    <script src="assets/js/scenery.js" defer></script>
-    <script src="assets/js/game.js" defer></script>
-    <script src="assets/js/course.js" defer></script>
+    <script src="assets/js/sprites.js?v=2026-12-30" defer></script>
+    <script src="assets/js/scenery.js?v=2026-12-30" defer></script>
+    <script src="assets/js/game.js?v=2026-12-30" defer></script>
+    <script src="assets/js/course.js?v=2026-12-30" defer></script>
+    <script src="assets/js/doodles.js?v=2026-12-30" defer></script>
 </body>
 
 </html>

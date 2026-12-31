@@ -506,7 +506,7 @@ main {
 }
 
 .game {
-	margin-top: 2rem;
+	margin-top: 4.5rem;
 }
 
 .game__stage {
@@ -621,6 +621,167 @@ main {
 	margin-top: 0.2rem;
 	font-size: 0.9rem;
 	color: var(--grey);
+}
+
+/* running photo: a print taped onto the map */
+.run {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(12rem, 17rem);
+	gap: 2.5rem;
+	align-items: start;
+}
+
+.print {
+	position: relative;
+	grid-column: 2;
+	grid-row: 1;
+	margin: 0.5rem 0 0;
+	padding: 0.7rem 0.7rem 0;
+	background: #fff;
+	box-shadow: 0 1px 2px rgb(0 0 0 / 0.18), 0 10px 24px -8px rgb(31 61 48 / 0.35);
+	transform: rotate(2.5deg);
+	transition: transform 0.35s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.print:hover {
+	transform: rotate(0.5deg) translateY(-4px);
+}
+
+.print img {
+	width: 100%;
+	height: auto;
+}
+
+.print figcaption {
+	padding: 0.55rem 0 0.7rem;
+	font-family: 'Nanum Pen Script', cursive;
+	font-size: 1.75rem;
+	line-height: 1;
+	text-align: center;
+	transform: rotate(-1.5deg);
+}
+
+.print__tape {
+	position: absolute;
+	z-index: 1;
+	top: -0.75rem;
+	width: 4.5rem;
+	height: 1.5rem;
+	background: rgb(255 214 64 / 0.72);
+	box-shadow: 0 1px 1px rgb(0 0 0 / 0.08);
+	clip-path: polygon(3% 0, 97% 6%, 100% 50%, 96% 100%, 2% 94%, 0 45%);
+}
+
+.print__tape--left {
+	left: -1rem;
+	transform: rotate(-32deg);
+}
+
+.print__tape--right {
+	right: -1rem;
+	transform: rotate(28deg);
+}
+
+.run__text {
+	grid-column: 1;
+	grid-row: 1;
+}
+
+/* ---------- Hand-drawn notes ---------- */
+
+.doodle {
+	position: absolute;
+	z-index: 7;
+	pointer-events: none;
+	color: var(--ink);
+}
+
+.doodle__text {
+	display: block;
+	font-family: 'Nanum Pen Script', cursive;
+	font-size: 1.9rem;
+	line-height: 1;
+	white-space: nowrap;
+	transform: rotate(-5deg);
+}
+
+.doodle__ink {
+	display: block;
+	overflow: visible;
+}
+
+.doodle__ink path {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2.6;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-dasharray: 1;
+	stroke-dashoffset: 0;
+}
+
+/* only hide the ink when the script is there to draw it back in */
+.doodles-ready .doodle__ink path {
+	stroke-dashoffset: 1;
+}
+
+.doodles-ready .doodle__text {
+	opacity: 0;
+	transition: opacity 0.4s ease;
+}
+
+.doodle.is-drawn .doodle__ink path {
+	stroke-dashoffset: 0;
+	transition: stroke-dashoffset 0.7s ease-in-out 0.25s;
+}
+
+.doodle.is-drawn .doodle__ink path + path {
+	transition-delay: 0.85s;
+	transition-duration: 0.3s;
+}
+
+.doodle.is-drawn .doodle__text {
+	opacity: 1;
+}
+
+.doodle--hero {
+	color: #fff;
+	right: calc(var(--gutter) + min(27rem, 42vw) + 4.75rem);
+	bottom: clamp(2.5rem, 6vh, 4rem);
+}
+
+.doodle--hero .doodle__ink {
+	width: 7.5rem;
+	margin: 0.2rem 0 0 4rem;
+}
+
+.game {
+	position: relative;
+}
+
+.doodle--game {
+	right: -0.5rem;
+	bottom: calc(100% - 1.25rem);
+	text-align: right;
+}
+
+.doodle--game .doodle__ink {
+	width: 5.5rem;
+	margin: 0.1rem 0 0 auto;
+}
+
+.block__body {
+	position: relative;
+}
+
+.doodle--medals {
+	top: -0.75rem;
+	right: -1rem;
+}
+
+.doodle--medals .doodle__ink {
+	width: 5.5rem;
+	margin: 0.1rem 0 0 1.5rem;
 }
 
 /* ---------- Course bar ---------- */
@@ -877,7 +1038,9 @@ main {
 	}
 
 	.trail,
-	.block::before {
+	.block::before,
+	.doodle--hero,
+	.doodle--medals {
 		display: none;
 	}
 
@@ -892,6 +1055,18 @@ main {
 	.block {
 		grid-template-columns: 1fr;
 	}
+
+	.run {
+		grid-template-columns: 1fr;
+	}
+
+	.print {
+		grid-column: 1;
+		grid-row: 2;
+		width: min(17rem, 85%);
+		justify-self: center;
+		margin-top: 1rem;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -902,6 +1077,7 @@ main {
 	.layer,
 	h1,
 	.runner,
+	.print,
 	.arm,
 	.feature:hover .beetle {
 		animation: none;
