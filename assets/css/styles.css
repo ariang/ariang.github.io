@@ -177,12 +177,23 @@ h1 {
 	}
 }
 
+/* torn map paper over the bottom of the poster */
+.tear {
+	position: absolute;
+	z-index: 9;
+	left: 0;
+	bottom: -1px;
+	width: 100%;
+	height: clamp(2.25rem, 4vw, 3.5rem);
+	pointer-events: none;
+}
+
 /* ---------- Pixel runner ---------- */
 
 .runner {
 	position: absolute;
 	z-index: 7;
-	bottom: clamp(0.75rem, 2.5vh, 1.5rem);
+	bottom: clamp(2.5rem, 4vw, 3.5rem);
 	right: calc(var(--gutter) + min(27rem, 42vw) + 1.5rem);
 	display: block;
 	animation: walk-in 3s linear 1.4s both;
@@ -220,7 +231,7 @@ h1 {
 	--pole: 1.25rem;
 	--pole-x: 3.5rem;
 	position: relative;
-	padding-bottom: clamp(2rem, 6vh, 4rem);
+	padding-bottom: clamp(3.5rem, 8vh, 5.5rem);
 }
 
 .signpost__pole {
@@ -553,6 +564,34 @@ main {
 .shots {
 	position: relative;
 	margin-top: 3rem;
+	display: grid;
+	grid-template-columns: repeat(12, 1fr);
+	padding-bottom: calc(16% + 1rem);
+}
+
+.shots .print--dashboard {
+	grid-column: 1 / 10;
+	grid-row: 1;
+	align-self: start;
+	width: auto;
+}
+
+.shots .print--dashboard figcaption {
+	text-align: left;
+	padding-left: 0.5rem;
+}
+
+.shots .print--website {
+	grid-column: 7 / 13;
+	grid-row: 1;
+	align-self: end;
+	z-index: 1;
+	translate: 0 50%;
+	transform: rotate(2.5deg);
+}
+
+.shots .print--website:hover {
+	transform: rotate(1deg) translateY(-4px);
 }
 
 .print--shot {
@@ -863,7 +902,7 @@ main {
 .doodle--hero {
 	color: #fff;
 	right: calc(var(--gutter) + min(27rem, 42vw) + 4.75rem);
-	bottom: clamp(2.5rem, 6vh, 4rem);
+	bottom: clamp(4.25rem, 8vh, 6rem);
 }
 
 .doodle--hero .doodle__ink {
@@ -1125,13 +1164,13 @@ main {
 
 	.signpost__sign {
 		--pole-x: 3rem;
-		padding-bottom: 1.5rem;
+		padding-bottom: 2.75rem;
 	}
 
 	.runner {
 		right: auto;
 		left: calc(var(--gutter) - 0.25rem);
-		bottom: 0.4rem;
+		bottom: 2.1rem;
 	}
 
 	.runner__sprite {
@@ -1177,8 +1216,15 @@ main {
 		grid-template-columns: 1fr;
 	}
 
-	.print--dashboard {
-		width: 100%;
+	.shots {
+		display: block;
+		padding-bottom: 0;
+	}
+
+	.shots .print--website {
+		width: 88%;
+		margin: -1rem 0 0 auto;
+		translate: none;
 	}
 
 	.stops {
