@@ -1,4 +1,15 @@
 // Hand-drawn notes ink themselves in once, the first time they scroll into view.
+// The running flip-book only plays while it is on screen.
+(function () {
+	'use strict';
+	var flip = document.querySelector('.flip');
+	if (flip && 'IntersectionObserver' in window) {
+		new IntersectionObserver(function (entries) {
+			flip.classList.toggle('is-playing', entries[0].isIntersecting);
+		}).observe(flip);
+	}
+})();
+
 (function () {
 	'use strict';
 	var doodles = document.querySelectorAll('.doodle');

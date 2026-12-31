@@ -809,6 +809,23 @@ main {
 	height: auto;
 }
 
+/* flip-book: 12 riso-printed frames from the Live Photo, played as stop-motion */
+.flip {
+	aspect-ratio: 4 / 5;
+	background: url('../img/running-flip.png?v=1') 0 0 / 1200% 100% no-repeat;
+	animation: flip 9s steps(12, jump-end) infinite paused;
+}
+
+.flip.is-playing {
+	animation-play-state: running;
+}
+
+@keyframes flip {
+	to {
+		background-position-x: 109.0909%;
+	}
+}
+
 .print figcaption {
 	padding: 0.55rem 0 0.7rem;
 	font-family: 'Nanum Pen Script', cursive;
@@ -1265,6 +1282,11 @@ main {
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;
+	}
+
+	.flip {
+		animation: none;
+		background-position-x: 45.4545%;
 	}
 
 	.layer,
