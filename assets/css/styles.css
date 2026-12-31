@@ -549,6 +549,122 @@ main {
 	color: var(--grey);
 }
 
+/* Bug Busters screenshots, taped on like the running photo */
+.shots {
+	position: relative;
+	margin-top: 3rem;
+}
+
+.print--shot {
+	grid-column: auto;
+	grid-row: auto;
+	margin: 0;
+}
+
+.print--dashboard {
+	width: 100%;
+	transform: rotate(-1.2deg);
+}
+
+.print--dashboard:hover {
+	transform: rotate(-0.3deg) translateY(-4px);
+}
+
+
+
+.print--shot figcaption {
+	font-size: 1.5rem;
+}
+
+/* Bug Busters: an order's route through the app (a real sequence) */
+.app-route {
+	position: relative;
+	margin-top: 3.5rem;
+}
+
+.app-route h3 {
+	margin: 0;
+	font-family: var(--display);
+	font-weight: 800;
+	font-size: 1.75rem;
+	line-height: 1.1;
+}
+
+.stops {
+	--line: 1.35rem;
+	list-style: none;
+	margin: 1.75rem 0 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	gap: 1.25rem;
+	position: relative;
+}
+
+/* the trail between stops */
+.stops::before {
+	content: '';
+	position: absolute;
+	left: 12px;
+	right: calc((100% - 5rem) / 5 - 14px);
+	top: calc(var(--line) / 2 - 1.5px);
+	border-top: 3px dashed var(--red);
+}
+
+.stops li {
+	position: relative;
+	padding-top: calc(var(--line) + 0.9rem);
+}
+
+/* white-red-white blaze at every stop */
+.stops li::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 26px;
+	height: var(--line);
+	background: linear-gradient(#fff 0 33%, var(--red) 33% 67%, #fff 67%);
+	border-radius: 3px;
+	box-shadow: 0 0 0 3px #9aa19b;
+}
+
+.stops li:last-child::before {
+	background: var(--sign);
+	box-shadow: 0 0 0 3px var(--ink);
+}
+
+.stops__name {
+	display: block;
+	font-family: var(--display);
+	font-weight: 800;
+	font-size: 1.4rem;
+	line-height: 1.1;
+}
+
+.stops p {
+	margin: 0.35rem 0 0 !important;
+	font-size: 0.98rem;
+	line-height: 1.45;
+	color: var(--grey);
+}
+
+.app-route__more {
+	margin-top: 2rem !important;
+	max-width: var(--measure);
+}
+
+.doodle--route {
+	top: -1.6rem;
+	right: 0;
+	text-align: right;
+}
+
+.doodle--route .doodle__ink {
+	width: 5rem;
+	margin: 0.1rem 0 0 auto;
+}
+
 /* certifications as finisher medals */
 .medals {
 	list-style: none;
@@ -1040,7 +1156,8 @@ main {
 	.trail,
 	.block::before,
 	.doodle--hero,
-	.doodle--medals {
+	.doodle--medals,
+	.doodle--route {
 		display: none;
 	}
 
@@ -1058,6 +1175,34 @@ main {
 
 	.run {
 		grid-template-columns: 1fr;
+	}
+
+	.print--dashboard {
+		width: 100%;
+	}
+
+	.stops {
+		grid-template-columns: 1fr;
+		gap: 1.5rem;
+		padding-left: 2.75rem;
+	}
+
+	.stops::before {
+		left: 11px;
+		right: auto;
+		top: 0.5rem;
+		bottom: 0.5rem;
+		border-top: 0;
+		border-left: 3px dashed var(--red);
+	}
+
+	.stops li {
+		padding-top: 0;
+	}
+
+	.stops li::before {
+		left: -2.75rem;
+		top: 0.15rem;
 	}
 
 	.print {

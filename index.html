@@ -5,21 +5,21 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Arian Gagica</title>
-    <meta name="description" content="Arian Gagica is a data analyst at Digitec Galaxus in Zürich and owns and develops bug-busters.ch.">
+    <meta name="description" content="Arian Gagica is a data analyst at Digitec Galaxus in Zürich, and designed and built Bug Busters, a website and business app for a Swiss pest-control company.">
     <meta name="theme-color" content="#bfdce5">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="alternate icon" href="favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Silkscreen&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/styles.css?v=2026-12-31">
+    <link rel="stylesheet" href="assets/css/styles.css?v=2026-12-31d">
 </head>
 
 <body>
     <header class="hero">
         <div class="hero__top">
             <img class="hero__photo" src="assets/img/profile.jpg" alt="Portrait of Arian Gagica" width="640" height="651">
-            <p class="hero__lede">Data analyst at Digitec Galaxus. Websites on the side, running whenever I can. Grew up in Glarus, now based around Zürich.</p>
+            <p class="hero__lede">Data analyst at Digitec Galaxus. Building web apps on the side, running whenever I can. Grew up in Glarus, now based around Zürich.</p>
         </div>
 
         <div class="scene" aria-hidden="true">
@@ -46,7 +46,7 @@
                 <p class="signpost__plate">Zürich <span>408 m</span></p>
                 <ul class="signpost__arms">
                     <li><a class="arm" href="#data"><span class="arm__to">Data &amp; analytics</span><span class="arm__info">Digitec Galaxus</span></a></li>
-                    <li><a class="arm" href="#web"><span class="arm__to">Websites</span><span class="arm__info">bug-busters.ch</span></a></li>
+                    <li><a class="arm" href="#web"><span class="arm__to">What I build</span><span class="arm__info">Bug Busters</span></a></li>
                     <li><a class="arm" href="#certs"><span class="arm__to">Certifications</span><span class="arm__info">8 earned</span></a></li>
                     <li><a class="arm" href="#play"><span class="arm__to">Take a break</span><span class="arm__info">Play</span></a></li>
                     <li><a class="arm" href="#contact"><span class="arm__to">Get in touch</span><span class="arm__info">LinkedIn</span></a></li>
@@ -79,8 +79,8 @@
         </section>
 
         <section class="block" id="web" aria-labelledby="web-title">
-            <h2 id="web-title">Websites</h2>
-            <div class="block__body">
+            <h2 id="web-title">What I build</h2>
+            <div class="block__body block__body--wide">
                 <a class="feature" href="https://bug-busters.ch">
                     <svg class="beetle" viewBox="0 0 120 140" aria-hidden="true">
                         <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
@@ -96,9 +96,49 @@
                         <circle cx="72" cy="110" r="3.5" fill="currentColor" />
                     </svg>
                     <span class="feature__name">bug-busters.ch</span>
-                    <span class="feature__desc">I own and develop bug-busters.ch, the website of a certified pest control service. Design, build and hosting are all mine.</span>
+                    <span class="feature__desc">I designed and built Bug Busters on my own: the public website of a Swiss pest-control company, and the app behind it that runs the business, from the first booking to the paid invoice.</span>
                     <span class="feature__cta">Visit bug-busters.ch</span>
                 </a>
+
+                <div class="shots">
+                    <figure class="print print--shot print--dashboard">
+                        <span class="print__tape print__tape--left" aria-hidden="true"></span>
+                        <span class="print__tape print__tape--right" aria-hidden="true"></span>
+                        <img src="assets/img/bb-dashboard.jpg" alt="The Bug Busters dashboard: revenue, open orders, outstanding payments and customers at a glance, upcoming appointments and a privacy reminder to delete old requests" width="1400" height="698" loading="lazy">
+                        <figcaption>the dashboard behind the login (names blurred)</figcaption>
+                    </figure>
+                </div>
+
+                <div class="app-route">
+                    <h3>An order’s route through the app</h3>
+                    <div class="doodle doodle--route" aria-hidden="true">
+                        <span class="doodle__text">every step, built by me</span>
+                        <svg class="doodle__ink" viewBox="0 0 90 60"><path pathLength="1" d="M70 4 C 66 26, 46 40, 16 46" /><path pathLength="1" d="M28 36 C 23 40, 19 43, 14 47 C 21 49, 27 51, 33 54" /></svg>
+                    </div>
+                    <ol class="stops">
+                        <li>
+                            <span class="stops__name">Booked</span>
+                            <p>Customers book online through a chat-style booking flow, or ask for a callback.</p>
+                        </li>
+                        <li>
+                            <span class="stops__name">Scheduled</span>
+                            <p>The job lands in the calendar. Dragging it to another slot reschedules it.</p>
+                        </li>
+                        <li>
+                            <span class="stops__name">On site</span>
+                            <p>A checklist on the phone, with before-and-after photos and the customer’s signature.</p>
+                        </li>
+                        <li>
+                            <span class="stops__name">Invoiced</span>
+                            <p>A Swiss QR-bill invoice is generated as a PDF and emailed in one step.</p>
+                        </li>
+                        <li>
+                            <span class="stops__name">Paid</span>
+                            <p>Revenue, hours and open invoices flow into the statistics and finance views.</p>
+                        </li>
+                    </ol>
+                    <p class="app-route__more">Regular customers can take out a service subscription: check-ups are planned on a schedule and billed in advance. The whole thing runs in German and English, built with React, TypeScript and Firebase, with spam protection on every public form.</p>
+                </div>
             </div>
         </section>
 
@@ -204,7 +244,7 @@
 
     <footer class="footer" id="contact">
         <img class="footer__ridge" src="assets/img/ridge-footer.svg" alt="" aria-hidden="true">
-        <p class="footer__line">You made it to the finish. Want to talk data, or need a website?</p>
+        <p class="footer__line">You made it to the finish. Want to talk data, or need a website or app built?</p>
         <a class="footer__link" href="https://www.linkedin.com/in/agagica/">Message me on LinkedIn</a>
         <p class="footer__small">© 2026 Arian Gagica</p>
     </footer>
@@ -218,7 +258,7 @@
             </svg>
             <ol class="course__checkpoints">
                 <li><a href="#data" title="Data &amp; analytics"><span class="visually-hidden">Data &amp; analytics</span></a></li>
-                <li><a href="#web" title="Websites"><span class="visually-hidden">Websites</span></a></li>
+                <li><a href="#web" title="What I build"><span class="visually-hidden">What I build</span></a></li>
                 <li><a href="#certs" title="Certifications"><span class="visually-hidden">Certifications</span></a></li>
                 <li><a href="#play" title="Take a break"><span class="visually-hidden">Take a break</span></a></li>
                 <li><a href="#me" title="On the run"><span class="visually-hidden">On the run</span></a></li>
@@ -229,11 +269,11 @@
         <span class="course__end">Zürich</span>
     </nav>
 
-    <script src="assets/js/sprites.js?v=2026-12-31" defer></script>
-    <script src="assets/js/scenery.js?v=2026-12-31" defer></script>
-    <script src="assets/js/game.js?v=2026-12-31" defer></script>
-    <script src="assets/js/course.js?v=2026-12-31" defer></script>
-    <script src="assets/js/doodles.js?v=2026-12-31" defer></script>
+    <script src="assets/js/sprites.js?v=2026-12-31d" defer></script>
+    <script src="assets/js/scenery.js?v=2026-12-31d" defer></script>
+    <script src="assets/js/game.js?v=2026-12-31d" defer></script>
+    <script src="assets/js/course.js?v=2026-12-31d" defer></script>
+    <script src="assets/js/doodles.js?v=2026-12-31d" defer></script>
 </body>
 
 </html>
