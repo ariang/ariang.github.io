@@ -177,14 +177,16 @@ h1 {
 	}
 }
 
-/* torn map paper over the bottom of the poster */
+/* torn, crumpled map paper laid over the bottom of the poster */
 .tear {
+	--tear-h: clamp(3.25rem, 5.5vw, 5rem);
 	position: absolute;
-	z-index: 9;
+	z-index: 10;
 	left: 0;
-	bottom: -1px;
+	/* the ripped edge sits ~38% down the image: put it just above the poster's bottom */
+	top: calc(var(--tear-h) * -0.38 - 0.4rem);
 	width: 100%;
-	height: clamp(2.25rem, 4vw, 3.5rem);
+	height: var(--tear-h);
 	pointer-events: none;
 }
 
@@ -193,7 +195,7 @@ h1 {
 .runner {
 	position: absolute;
 	z-index: 7;
-	bottom: clamp(2.5rem, 4vw, 3.5rem);
+	bottom: clamp(1.9rem, 3.2vw, 2.9rem);
 	right: calc(var(--gutter) + min(27rem, 42vw) + 1.5rem);
 	display: block;
 	animation: walk-in 3s linear 1.4s both;
@@ -362,7 +364,7 @@ main {
 	display: grid;
 	grid-template-columns: minmax(12rem, 1fr) 2.4fr;
 	gap: 1.25rem var(--gutter);
-	padding: clamp(3.5rem, 8vw, 6.5rem) var(--gutter);
+	padding: clamp(2.5rem, 4.5vw, 4rem) var(--gutter);
 	scroll-margin-top: 1rem;
 }
 
@@ -392,7 +394,7 @@ main {
 	content: '';
 	position: absolute;
 	left: calc(var(--gutter) / 2 - 12px);
-	top: calc(clamp(3.5rem, 8vw, 6.5rem) + 0.7rem);
+	top: calc(clamp(2.5rem, 4.5vw, 4rem) + 0.7rem);
 	width: 24px;
 	height: 18px;
 	background: linear-gradient(#fff 0 33%, var(--red) 33% 67%, #fff 67%);
@@ -902,7 +904,7 @@ main {
 .doodle--hero {
 	color: #fff;
 	right: calc(var(--gutter) + min(27rem, 42vw) + 4.75rem);
-	bottom: clamp(4.25rem, 8vh, 6rem);
+	bottom: clamp(5.25rem, 10vh, 7.25rem);
 }
 
 .doodle--hero .doodle__ink {
@@ -1170,7 +1172,7 @@ main {
 	.runner {
 		right: auto;
 		left: calc(var(--gutter) - 0.25rem);
-		bottom: 2.1rem;
+		bottom: 1.6rem;
 	}
 
 	.runner__sprite {
